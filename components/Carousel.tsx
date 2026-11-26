@@ -13,123 +13,167 @@ import seven from '@/assets/7.jpg'
 import eight from '@/assets/8.jpg'
 import nine from '@/assets/9.jpg'
 
+const carouselImages = [one, two, three, four, five, six, seven, eight, nine]
+
 export default function Carousel() {
 	const [currentSlide, setCurrentSlide] = useState(0)
-	const [touchStart, setTouchStart] = useState(0)
-	const [touchEnd, setTouchEnd] = useState(0)
-	const carouselRef = useRef<HTMLDivElement>(null)
+	const [isPaused, setIsPaused] = useState(false)
+	const touchStartX = useRef<number | null>(null)
+	const touchEndX = useRef<number | null>(null)
 
-	const carouselImages = [one, two, three, four, five, six, seven, eight, nine]
+	const total = carouselImages.length
 
 	const nextSlide = useCallback(() => {
-		setCurrentSlide(prev => (prev === carouselImages.length - 1 ? 0 : prev + 1))
-	}, [carouselImages.length])
+		setCurrentSlide(prev => (prev === total - 1 ? 0 : prev + 1))
+	}, [total])
 
 	const prevSlide = useCallback(() => {
-		setCurrentSlide(prev => (prev === 0 ? carouselImages.length - 1 : prev - 1))
-	}, [carouselImages.length])
+		setCurrentSlide(prev => (prev === 0 ? total - 1 : prev - 1))
+	}, [total])
 
-	// Auto-advance carousel
 	useEffect(() => {
-		const timer = setInterval(nextSlide, 5000)
+		if (isPaused) return
+		const timer = setInterval(nextSlide, 5500)
 		return () => clearInterval(timer)
-	}, [nextSlide])
+	}, [isPaused, nextSlide])
 
-	// Touch handlers for swipe
 	const handleTouchStart = (e: React.TouchEvent) => {
-		setTouchStart(e.targetTouches[0].clientX)
+		touchStartX.current = e.targetTouches[0].clientX
+		touchEndX.current = null
+		setIsPaused(true)
 	}
 
 	const handleTouchMove = (e: React.TouchEvent) => {
-		setTouchEnd(e.targetTouches[0].clientX)
+		touchEndX.current = e.targetTouches[0].clientX
 	}
 
 	const handleTouchEnd = () => {
-		if (touchStart - touchEnd > 50) {
-			nextSlide() // swipe left
+		if (touchStartX.current !== null && touchEndX.current !== null) {
+			const diff = touchStartX.current - touchEndX.current
+			if (diff > 45) nextSlide()
+			else if (diff < -45) prevSlide()
 		}
-
-		if (touchStart - touchEnd < -50) {
-			prevSlide() // swipe right
-		}
+		touchStartX.current = null
+		touchEndX.current = null
+		setIsPaused(false)
 	}
 
-	// Mouse drag handlers
-	const handleMouseDown = (e: React.MouseEvent) => {
-		setTouchStart(e.clientX)
-	}
-
-	const handleMouseMove = (e: React.MouseEvent) => {
-		if (touchStart !== 0) {
-			setTouchEnd(e.clientX)
-		}
-	}
-
-	const handleMouseUp = () => {
-		if (touchStart - touchEnd > 100) {
-			nextSlide()
-		} else if (touchStart - touchEnd < -100) {
-			prevSlide()
-		}
-		setTouchStart(0)
-		setTouchEnd(0)
-	}
+	const prevIndex = (currentSlide - 1 + total) % total
+	const nextIndex = (currentSlide + 1) % total
 
 	return (
-		<section className='py-12 w-full h-[500px] container mx-auto md:h-[700px] md:w-[700px]'>
-			<h2 className='text-3xl font-bold mb-8 text-center '>ВІДГУКИ</h2>
-			<div className='relative w-full h-full overflow-hidden'>
-				{/* Carousel Slides */}
+		<section
+			id='reviews'
+			className='scroll-mt-20 py-14 sm:py-20 px-4 sm:px-6 w-full max-w-6xl mx-auto'
+		>
+			<div className='text-center max-w-2xl mx-auto mb-8 sm:mb-12'>
+				<p className='text-xs sm:text-sm font-semibold uppercase tracking-widest text-orange-400 mb-2'>
+					Досвід учасників
+				</p>
+				<h2 className='section-heading text-2xl sm:text-3xl md:text-4xl font-bold'>
+					ВІДГУКИ
+				</h2>
+			</div>
+
+			<div
+				className='relative'
+				onMouseEnter={() => setIsPaused(true)}
+				onMouseLeave={() => setIsPaused(false)}
+			>
+				{/* Stage: 1 card on mobile, 3-card peek stage on md+ */}
 				<div
-					ref={carouselRef}
-					className='relative w-full h-full'
+					className='flex items-center justify-center gap-4 lg:gap-6'
 					onTouchStart={handleTouchStart}
 					onTouchMove={handleTouchMove}
 					onTouchEnd={handleTouchEnd}
-					onMouseDown={handleMouseDown}
-					onMouseMove={handleMouseMove}
-					onMouseUp={handleMouseUp}
-					onMouseLeave={handleMouseUp}
 				>
-					{carouselImages.map((img, index) => (
-						<div
-							key={index}
-							className={`el-carousel__item absolute inset-0 transition-transform duration-500 ${
-								index === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
-							}`}
-							style={{
-								transform: `translateX(${(index - currentSlide) * 100}%)`,
-							}}
-						>
-							<div className='carousel-img jump h-full w-full relative'>
-								<Image
-									src={img}
-									alt={`Carousel ${index + 1}`}
-									className='object-cover'
-									fill
-									priority={index === currentSlide}
-								/>
-							</div>
+					{/* Previous preview (desktop/tablet) */}
+					<button
+						type='button'
+						onClick={prevSlide}
+						aria-label='Попередній відгук'
+						className='hidden md:block relative w-52 lg:w-64 aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 opacity-45 hover:opacity-75 scale-95 transition-all duration-300 cursor-pointer shrink-0 bg-[#1a0d0d]'
+					>
+						<Image
+							src={carouselImages[prevIndex]}
+							alt={`Відгук ${prevIndex + 1}`}
+							fill
+							sizes='256px'
+							className='object-contain p-1'
+						/>
+					</button>
+
+					{/* Active review card */}
+					<div className='relative w-full max-w-[360px] sm:max-w-[420px] aspect-[4/5] rounded-2xl overflow-hidden border-2 border-[#ffb52c]/55 bg-[#1a0d0d] shadow-[0_20px_60px_rgba(0,0,0,0.65)] shrink-0'>
+						<Image
+							src={carouselImages[currentSlide]}
+							alt={`Відгук учасника ${currentSlide + 1}`}
+							fill
+							sizes='(max-width: 640px) 92vw, 420px'
+							className='object-contain'
+							priority
+						/>
+						<div className='absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/15 text-xs font-semibold text-white/90'>
+							{currentSlide + 1} / {total}
 						</div>
-					))}
+					</div>
+
+					{/* Next preview (desktop/tablet) */}
+					<button
+						type='button'
+						onClick={nextSlide}
+						aria-label='Наступний відгук'
+						className='hidden md:block relative w-52 lg:w-64 aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 opacity-45 hover:opacity-75 scale-95 transition-all duration-300 cursor-pointer shrink-0 bg-[#1a0d0d]'
+					>
+						<Image
+							src={carouselImages[nextIndex]}
+							alt={`Відгук ${nextIndex + 1}`}
+							fill
+							sizes='256px'
+							className='object-contain p-1'
+						/>
+					</button>
 				</div>
 
-				{/* Indicators */}
-				<div className='absolute bottom-4 left-1/2 transform -translate-x-1/2 flex z-20'>
-					<ul className='el-carousel__indicators flex gap-2'>
+				{/* Controls: prev/next + dots */}
+				<div className='mt-6 flex items-center justify-center gap-4'>
+					<button
+						type='button'
+						onClick={prevSlide}
+						aria-label='Попередній слайд'
+						className='w-10 h-10 rounded-full bg-white/10 hover:bg-[#ffb52c] text-white hover:text-black border border-white/15 flex items-center justify-center transition cursor-pointer'
+					>
+						<svg className='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+							<path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2.2} d='M15 19l-7-7 7-7' />
+						</svg>
+					</button>
+
+					<div className='flex items-center gap-2'>
 						{carouselImages.map((_, index) => (
-							<li
+							<button
 								key={index}
-								className={`el-carousel__indicator w-3 h-3 rounded-full cursor-pointer transition-colors ${
-									index === currentSlide
-										? 'bg-white'
-										: 'bg-gray-500 hover:bg-gray-400'
-								}`}
+								type='button'
 								onClick={() => setCurrentSlide(index)}
-								aria-label={`Go to slide ${index + 1}`}
+								aria-label={`Перейти до відгуку ${index + 1}`}
+								className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+									index === currentSlide
+										? 'w-7 bg-[#ffb52c]'
+										: 'w-2.5 bg-white/30 hover:bg-white/55'
+								}`}
 							/>
 						))}
-					</ul>
+					</div>
+
+					<button
+						type='button'
+						onClick={nextSlide}
+						aria-label='Наступний слайд'
+						className='w-10 h-10 rounded-full bg-white/10 hover:bg-[#ffb52c] text-white hover:text-black border border-white/15 flex items-center justify-center transition cursor-pointer'
+					>
+						<svg className='w-5 h-5' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
+							<path strokeLinecap='round' strokeLinejoin='round' strokeWidth={2.2} d='M9 5l7 7-7 7' />
+						</svg>
+					</button>
 				</div>
 			</div>
 		</section>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=National+Park:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap');
 @import 'tailwindcss';
 
 @font-face {
@@ -9,22 +9,37 @@
 }
 
 :root {
-	--background: #ffffff;
-	--foreground: #171717;
+	--bg-primary: #120808;
+	--bg-surface: #1d1010;
+	--accent-amber: #ffb52c;
+	--accent-orange: #ff6b1a;
+	--accent-cyan: #0cc0df;
+}
+
+html {
+	scroll-behavior: smooth;
+	background-color: var(--bg-primary);
 }
 
 body {
-	background: #170a0a;
-	color: white;
-	font-family: 'National Park', sans-serif;
+	background-color: var(--bg-primary);
+	color: #f8f5f2;
+	font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+	overflow-x: hidden;
 }
 
 h1,
-h2 {
-	color: #ffb52c;
+h2,
+h3 {
+	font-family: 'Unbounded', 'Montserrat', system-ui, sans-serif;
 }
 
 .title {
-	font-family: 'Breathing', sans-serif;
-	/* color: #0cc0df; */
+	font-family: 'Breathing', cursive, sans-serif;
+}
+
+.section-heading {
+	color: #ffb52c;
+	font-family: 'Unbounded', 'Montserrat', system-ui, sans-serif;
+	letter-spacing: -0.01em;
 }

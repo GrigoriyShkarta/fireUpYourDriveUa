@@ -1,21 +1,16 @@
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
-const geistSans = Geist({
-	variable: '--font-geist-sans',
-	subsets: ['latin'],
-})
-
-const geistMono = Geist_Mono({
-	variable: '--font-geist-mono',
-	subsets: ['latin'],
-})
-
 export const metadata: Metadata = {
-	title: 'Fire Up Your Drive',
+	title: 'Fire Up Your Drive — Вокальний Марафон',
 	description:
-		'Хочеш додати своєму голосу справжньої рокової хрипотци та звучати потужно й впевнено?',
+		'Освой драйв — потужну екстрим-техніку вокалу, яка зробить твій голос роковим, хрипким і впевненим!',
+}
+
+export const viewport: Viewport = {
+	width: 'device-width',
+	initialScale: 1,
+	themeColor: '#120808',
 }
 
 export default function RootLayout({
@@ -24,10 +19,8 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<html lang='en'>
-			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-			>
+		<html lang='uk' className='scroll-smooth'>
+			<body className='antialiased bg-[#120808] text-white selection:bg-[#ffb52c] selection:text-black'>
 				{children}
 			</body>
 		</html>

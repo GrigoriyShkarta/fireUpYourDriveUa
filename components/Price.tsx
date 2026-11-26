@@ -1,244 +1,250 @@
+const commonFeatures = [
+	'6 відеоуроків (включно з бонусним)',
+	'PDF-конспекти до кожного уроку',
+	'Авторські рок-вправи та практика на піснях',
+	'Доступ до матеріалів у каналі назавжди',
+]
+
 export default function Price() {
 	return (
-		<div className='py-16 px-6 max-w-5xl mx-auto w-full'>
-			<h2 className='text-3xl font-bold mb-8 text-center'>Ціна</h2>
+		<section
+			id='price'
+			className='scroll-mt-20 py-14 sm:py-20 px-4 sm:px-6 w-full max-w-5xl mx-auto'
+		>
+			{/* Black Friday header */}
+			<div className='text-center max-w-2xl mx-auto mb-10 sm:mb-14'>
+				<div className='inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#ffb52c]/20 via-orange-500/20 to-red-600/20 border border-[#ffb52c]/50 text-[#ffb52c] text-xs sm:text-sm font-bold uppercase tracking-widest mb-4 shadow-[0_0_24px_rgba(255,181,44,0.2)]'>
+					<span className='w-2 h-2 rounded-full bg-red-500 animate-ping' />
+					<span>BLACK FRIDAY • ЧОРНА П’ЯТНИЦЯ</span>
+				</div>
+				<h2 className='section-heading text-2xl sm:text-3xl md:text-4xl font-bold'>
+					Святкові ціни на марафон
+				</h2>
+				<p className='mt-3 text-sm sm:text-base text-white/75'>
+					Спеціальна пропозиція з вигодою{' '}
+					<span className='text-[#ffb52c] font-semibold'>−500 грн</span> на
+					кожний тариф
+				</p>
+			</div>
 
-			<div className='grid md:grid-cols-2 gap-8'>
-				{/* Базовый вариант */}
-				<div className='bg-gray p-8 rounded-lg shadow-md border border-gray-200 flex flex-col justify-between'>
+			<div className='grid md:grid-cols-2 gap-6 sm:gap-8 items-stretch'>
+				{/* Базовий */}
+				<div className='relative rounded-3xl bg-gradient-to-b from-[#1f1212] to-[#140a0a] border border-amber-500/25 p-6 sm:p-8 flex flex-col justify-between shadow-xl overflow-hidden'>
+					<div className='absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-amber-400/60 to-transparent' />
+
 					<div>
-						<h3 className='text-2xl font-semibold mb-4'>Базовий</h3>
-						<p className='text-4xl font-bold mb-4'>2000 грн</p>
-						<ul className='space-y-2'>
-							<li className='flex items-center'>
+						<div className='flex items-center justify-between gap-2 mb-5'>
+							<h3 className='text-xl sm:text-2xl font-bold text-white'>
+								Базовий
+							</h3>
+							<span className='px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[#ffb52c] text-xs font-extrabold tracking-wide'>
+								−25% • −500 грн
+							</span>
+						</div>
+
+						<div className='mb-6 pb-6 border-b border-white/10'>
+							<div className='flex items-center gap-2.5 mb-1'>
+								<span className='text-base sm:text-lg text-white/45 line-through font-medium'>
+									2000 грн
+								</span>
+								<span className='text-[11px] uppercase tracking-wider font-bold text-orange-300 bg-orange-500/15 px-2 py-0.5 rounded'>
+									Black Friday
+								</span>
+							</div>
+							<div className='flex items-baseline gap-2'>
+								<span className='text-4xl sm:text-5xl font-extrabold text-white'>
+									1500
+								</span>
+								<span className='text-lg text-white/75 font-semibold'>грн</span>
+							</div>
+						</div>
+
+						<ul className='space-y-3 text-sm sm:text-base text-white/85'>
+							{commonFeatures.map(feature => (
+								<li key={feature} className='flex items-start gap-3'>
+									<svg
+										className='w-5 h-5 mt-0.5 text-[#ffb52c] shrink-0'
+										fill='none'
+										stroke='currentColor'
+										viewBox='0 0 24 24'
+									>
+										<path
+											strokeLinecap='round'
+											strokeLinejoin='round'
+											strokeWidth={2.2}
+											d='M5 13l4 4L19 7'
+										/>
+									</svg>
+									<span>{feature}</span>
+								</li>
+							))}
+							<li className='flex items-start gap-3 text-white/45'>
 								<svg
-									className='w-5 h-5 mr-2 text-gray-500'
+									className='w-5 h-5 mt-0.5 text-white/35 shrink-0'
 									fill='none'
 									stroke='currentColor'
 									viewBox='0 0 24 24'
-									xmlns='http://www.w3.org/2000/svg'
 								>
 									<path
 										strokeLinecap='round'
 										strokeLinejoin='round'
-										strokeWidth='2'
-										d='M5 13l4 4L19 7'
-									></path>
+										strokeWidth={2}
+										d='M6 18L18 6M6 6l12 12'
+									/>
 								</svg>
-								Без зворотнього зв&apos;язку
+								<span>Без зворотного зв’язку</span>
 							</li>
-							<li className='flex items-center'>
+							<li className='flex items-start gap-3 text-white/45'>
 								<svg
-									className='w-5 h-5 mr-2 text-gray-500'
+									className='w-5 h-5 mt-0.5 text-white/35 shrink-0'
 									fill='none'
 									stroke='currentColor'
 									viewBox='0 0 24 24'
-									xmlns='http://www.w3.org/2000/svg'
 								>
 									<path
 										strokeLinecap='round'
 										strokeLinejoin='round'
-										strokeWidth='2'
-										d='M5 13l4 4L19 7'
-									></path>
+										strokeWidth={2}
+										d='M6 18L18 6M6 6l12 12'
+									/>
 								</svg>
-								Без сертифікату
+								<span>Без сертифікату</span>
 							</li>
 						</ul>
 					</div>
-					<a href='https://t.me/yana_vocalcoach'>
-						<button className='mt-6 w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded transition cursor-pointer'>
-							<a href='https://t.me/yana_vocalcoach'>Обрати</a>
-						</button>
+
+					<a
+						href='https://t.me/yana_vocalcoach'
+						target='_blank'
+						rel='noopener noreferrer'
+						className='mt-8 block w-full text-center bg-white/10 hover:bg-[#ffb52c] text-white hover:text-black font-bold py-3.5 px-6 rounded-xl border border-amber-400/30 transition'
+					>
+						Обрати Базовий за 1500 грн
 					</a>
 				</div>
 
-				{/* Премиум вариант с "огненным" стилем */}
-				<div className='relative p-8 rounded-lg shadow-md bg-gradient-to-br from-orange-500 to-red-600 text-white transform hover:scale-105 transition duration-300'>
-					{/* Декоративный элемент "популярно" */}
-					<div className='absolute top-0 right-0 bg-yellow-400 text-red-800 font-bold px-4 py-1 rounded-bl-lg rounded-tr-lg transform rotate-12 translate-x-2 -translate-y-2'>
-						Рекомендовано
+				{/* Преміум */}
+				<div className='relative rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-orange-600 via-red-700 to-[#4a0c06] border-2 border-[#ffb52c] text-white flex flex-col justify-between shadow-[0_24px_70px_rgba(234,88,12,0.35)] overflow-hidden'>
+					{/* Subtle glow */}
+					<div className='pointer-events-none absolute -top-24 -right-24 w-56 h-56 rounded-full bg-[#ffb52c]/25 blur-3xl' />
+
+					<div className='relative z-10'>
+						<div className='flex flex-wrap items-center justify-between gap-2 mb-5'>
+							<h3 className='text-xl sm:text-2xl font-bold text-white'>
+								Преміум
+							</h3>
+							<div className='flex items-center gap-2'>
+								<span className='px-2.5 py-1 rounded-full bg-black/50 border border-white/20 text-[#ffb52c] text-xs font-extrabold'>
+									−500 грн
+								</span>
+								<span className='px-3 py-1 rounded-full bg-[#ffb52c] text-black text-xs font-extrabold uppercase tracking-wide shadow'>
+									🔥 Рекомендовано
+								</span>
+							</div>
+						</div>
+
+						<div className='mb-6 pb-6 border-b border-white/20'>
+							<div className='flex items-center gap-2.5 mb-1'>
+								<span className='text-base sm:text-lg text-white/65 line-through font-medium'>
+									3000 грн
+								</span>
+								<span className='text-[11px] uppercase tracking-wider font-extrabold text-black bg-[#ffb52c] px-2 py-0.5 rounded'>
+									Black Friday
+								</span>
+							</div>
+							<div className='flex items-baseline gap-2'>
+								<span className='text-4xl sm:text-5xl font-extrabold text-[#ffb52c] drop-shadow-[0_2px_12px_rgba(255,181,44,0.3)]'>
+									2500
+								</span>
+								<span className='text-lg text-white/90 font-semibold'>грн</span>
+							</div>
+						</div>
+
+						<ul className='space-y-3 text-sm sm:text-base text-white/95'>
+							{commonFeatures.map(feature => (
+								<li key={feature} className='flex items-start gap-3'>
+									<svg
+										className='w-5 h-5 mt-0.5 text-[#ffb52c] shrink-0'
+										fill='none'
+										stroke='currentColor'
+										viewBox='0 0 24 24'
+									>
+										<path
+											strokeLinecap='round'
+											strokeLinejoin='round'
+											strokeWidth={2.4}
+											d='M5 13l4 4L19 7'
+										/>
+									</svg>
+									<span>{feature}</span>
+								</li>
+							))}
+							<li className='flex items-start gap-3 font-semibold'>
+								<svg
+									className='w-5 h-5 mt-0.5 text-[#ffb52c] shrink-0'
+									fill='none'
+									stroke='currentColor'
+									viewBox='0 0 24 24'
+								>
+									<path
+										strokeLinecap='round'
+										strokeLinejoin='round'
+										strokeWidth={2.4}
+										d='M5 13l4 4L19 7'
+									/>
+								</svg>
+								<span>Зі зворотним зв’язком на 7 днів з моменту покупки</span>
+							</li>
+							<li className='flex items-start gap-3 font-semibold'>
+								<svg
+									className='w-5 h-5 mt-0.5 text-[#ffb52c] shrink-0'
+									fill='none'
+									stroke='currentColor'
+									viewBox='0 0 24 24'
+								>
+									<path
+										strokeLinecap='round'
+										strokeLinejoin='round'
+										strokeWidth={2.4}
+										d='M5 13l4 4L19 7'
+									/>
+								</svg>
+								<span>Пріоритетна підтримка</span>
+							</li>
+							<li className='flex items-start gap-3 font-semibold'>
+								<svg
+									className='w-5 h-5 mt-0.5 text-[#ffb52c] shrink-0'
+									fill='none'
+									stroke='currentColor'
+									viewBox='0 0 24 24'
+								>
+									<path
+										strokeLinecap='round'
+										strokeLinejoin='round'
+										strokeWidth={2.4}
+										d='M5 13l4 4L19 7'
+									/>
+								</svg>
+								<span>Сертифікат про проходження марафону</span>
+							</li>
+						</ul>
 					</div>
-					<h3 className='text-2xl font-semibold mb-4'>Преміум</h3>
-					<p className='text-4xl font-bold mb-4'>3000 грн</p>
-					<ul className='space-y-2'>
-						<li className='flex items-center'>
-							<svg
-								className='w-5 h-5 mr-2 text-yellow-300 flex-shrink-0'
-								fill='none'
-								stroke='currentColor'
-								viewBox='0 0 24 24'
-								xmlns='http://www.w3.org/2000/svg'
-							>
-								<path
-									strokeLinecap='round'
-									strokeLinejoin='round'
-									strokeWidth='2'
-									d='M5 13l4 4L19 7'
-								></path>
-							</svg>
-							З зворотнім зв&apos;язком на 7 днів з моменту покупки
-						</li>
-						<li className='flex items-center'>
-							<svg
-								className='w-5 h-5 mr-2 text-yellow-300 flex-shrink-0'
-								fill='none'
-								stroke='currentColor'
-								viewBox='0 0 24 24'
-								xmlns='http://www.w3.org/2000/svg'
-							>
-								<path
-									strokeLinecap='round'
-									strokeLinejoin='round'
-									strokeWidth='2'
-									d='M5 13l4 4L19 7'
-								></path>
-							</svg>
-							Пріоритетна підтримка
-						</li>
-						<li className='flex items-center'>
-							<svg
-								className='w-5 h-5 mr-2 text-yellow-300 flex-shrink-0'
-								fill='none'
-								stroke='currentColor'
-								viewBox='0 0 24 24'
-								xmlns='http://www.w3.org/2000/svg'
-							>
-								<path
-									strokeLinecap='round'
-									strokeLinejoin='round'
-									strokeWidth='2'
-									d='M5 13l4 4L19 7'
-								></path>
-							</svg>
-							Сертифікат про проходження марафону
-						</li>
-					</ul>
-					<a href='https://t.me/yana_vocalcoach'>
-						<button className='mt-6 w-full bg-yellow-400 hover:bg-yellow-300 text-red-800 font-bold py-2 px-4 rounded transition shadow-lg hover:shadow-xl cursor-pointer'>
-							Обрати
-						</button>
+
+					<a
+						href='https://t.me/yana_vocalcoach'
+						target='_blank'
+						rel='noopener noreferrer'
+						className='relative z-10 mt-8 block w-full text-center bg-[#ffb52c] hover:bg-amber-300 text-black font-extrabold py-3.5 px-6 rounded-xl shadow-lg shadow-black/35 transition'
+					>
+						🔥 Обрати Преміум за 2500 грн
 					</a>
 				</div>
 			</div>
 
-			<p className='text-center mt-8'>Доступ до матеріалів в каналі назавжди</p>
-		</div>
+			<p className='text-center mt-8 text-sm sm:text-base text-white/75'>
+				✨ Доступ до всіх матеріалів у Telegram-каналі залишається з тобою{' '}
+				<span className='text-[#ffb52c] font-semibold'>назавжди</span>
+			</p>
+		</section>
 	)
 }
-
-// export default function Price() {
-//   return (
-//     <div className='py-16 px-6 max-w-5xl mx-auto w-full'>
-//       {/* Заголовок с акционным баннером */}
-//       <div className='text-center mb-12'>
-//         <div className='bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-bold py-2 px-4 rounded-full inline-block mb-4 animate-pulse'>
-//           ЧОРНА П&#39;ЯТНИЦЯ - Обмежена пропозиція!
-//         </div>
-//         <h2 className='text-4xl font-bold mb-4'>Акційні Ціни</h2>
-//         <p className='text-red-600'>Знижки діють лише до 30 листопада</p>
-//       </div>
-//
-//       <div className="flex flex-col md:flex-row gap-8">
-//         {/* Базовый вариант с акционной ценой */}
-//         <div className='flex-1 p-8 rounded-2xl shadow-lg border-2 border-gray-100 flex flex-col justify-between relative'>
-//           {/* Акционный стикер */}
-//           <div className='absolute -top-3 -left-3 bg-green-500 text-white px-4 py-1 rounded-full text-sm font-bold'>
-//             -50%
-//           </div>
-//
-//           <div>
-//             <h3 className='text-2xl font-semibold mb-4'>Базовий</h3>
-//
-//             {/* Старая цена зачеркнута */}
-//             <div className='mb-2'>
-//               <span className='text-gray-400 line-through text-lg'>2000 грн</span>
-//             </div>
-//
-//             {/* Новая акционная цена */}
-//             <p className='text-4xl font-bold mb-4 text-green-600'>1000 грн</p>
-//
-//             <ul className='space-y-3'>
-//               <li className='flex items-center'>
-//                 <svg className='w-5 h-5 mr-3 text-gray-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-//                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M5 13l4 4L19 7'></path>
-//                 </svg>
-//                 Без зворотнього зв&#39;язку
-//               </li>
-//               <li className='flex items-center'>
-//                 <svg className='w-5 h-5 mr-3 text-gray-400' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-//                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M5 13l4 4L19 7'></path>
-//                 </svg>
-//                 Без сертифікату
-//               </li>
-//             </ul>
-//           </div>
-//           <a href='https://t.me/yana_vocalcoach'>
-//           <button className='mt-6 w-full bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 cursor-pointer hover:scale-105'>
-//             Обрати за акційною ціною
-//           </button>
-//           </a>
-//         </div>
-//
-//         {/* Премиум вариант с максимальной скидкой */}
-//         <div className='flex-1 relative p-8 rounded-2xl shadow-2xl bg-gradient-to-br from-orange-500 via-red-500 to-pink-600 text-white transform hover:scale-105 transition duration-300'>
-//           {/* Верхний стикер "Топ предложение" */}
-//           <div className='absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-red-800 font-bold px-8 py-2 rounded-full text-sm animate-bounce whitespace-nowrap'>
-//             🔥 НАЙПОПУЛЯРНІШЕ
-//           </div>
-//
-//           {/* Стикер скидки */}
-//           <div className='absolute top-4 right-4 bg-black  text-red-600 font-bold px-3 py-1 rounded-full text-sm'>
-//             -50%
-//           </div>
-//
-//           <h3 className='text-2xl font-semibold mb-4'>Преміум</h3>
-//
-//           {/* Старая цена */}
-//           <div className='mb-2'>
-//             <span className='text-yellow-200 line-through text-lg'>3000 грн</span>
-//           </div>
-//
-//           {/* Новая цена */}
-//           <p className='text-5xl font-bold mb-4 text-yellow-300'>1500 грн</p>
-//
-//           {/* Экономия */}
-//           <div className='bg-black bg-opacity-30 rounded-lg p-3 mb-4'>
-//             <p className='text-yellow-300 font-semibold'>✅ Ви економите: 1500 грн</p>
-//           </div>
-//
-//           <ul className='space-y-3'>
-//             <li className='flex items-center'>
-//               <svg className='w-5 h-5 mr-3 text-yellow-300 flex-shrink-0' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-//                 <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M5 13l4 4L19 7'></path>
-//               </svg>
-//               Зі зворотнім зв&#39;язком протягом двух тижнів
-//             </li>
-//             <li className='flex items-center'>
-//               <svg className='w-5 h-5 mr-3 text-yellow-300 flex-shrink-0' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-//                 <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M5 13l4 4L19 7'></path>
-//               </svg>
-//               Пріоритетна підтримка
-//             </li>
-//             <li className='flex items-center'>
-//               <svg className='w-5 h-5 mr-3 text-yellow-300 flex-shrink-0' fill='none' stroke='currentColor' viewBox='0 0 24 24'>
-//                 <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M5 13l4 4L19 7'></path>
-//               </svg>
-//               Сертифікат про проходження
-//             </li>
-//           </ul>
-//
-//           <a href='https://t.me/yana_vocalcoach'>
-//           <button className='flex items-center gap-2 mt-6 w-full bg-yellow-400 hover:bg-yellow-300 text-red-800 text-nowrap font-bold py-3 px-4 rounded-xl transition-all duration-300 shadow-2xl hover:shadow-3xl cursor-pointer hover:scale-105 transform'>
-//             ⭐ Отримати максимальну вигоду
-//           </button>
-//           </a>
-//         </div>
-//       </div>
-//
-//       <p className='text-center mt-8 text-4xl text-yellow-300'>СТАРТ 1 ГРУДНЯ</p>
-//
-//       <p className='text-center mt-8 text-red-600 font-semibold'>Доступ до матеріалів в каналі до 1 лютого 2026 року</p>
-//     </div>
-//   )
-// }
